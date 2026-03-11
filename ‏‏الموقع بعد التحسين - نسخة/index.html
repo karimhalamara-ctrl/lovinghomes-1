@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فندق Loving Homes للكلاب</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+
+.logo{
+width:120px;
+margin-bottom:10px;
+}
+
+/* جعل الفوتر غير ثابت */
+footer{
+position:relative;
+width:100%;
+margin-top:40px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header class="header">
+
+<img src="images/شعار.jpg" alt="شعار فندق Loving Homes لرعاية الكلاب" class="logo">
+
+<h1>🐶 فندق Loving Homes للكلاب</h1>
+<p>أفضل مكان لرعاية كلبك أثناء غيابك</p>
+
+</header>
+
+<nav class="navbar">
+<ul>
+<li><a href="index.html">الرئيسية</a></li>
+<li><a href="page2.html">الغرف والمرافق</a></li>
+<li><a href="page3.html">الحلاقة والمنتجع</a></li>
+<li><a href="page4.html">الخدمات البيطرية</a></li>
+<li><a href="page5.html">الأنشطة الخارجية</a></li>
+<li><a href="page6.html">الحزم</a></li>
+<li><a href="page7.html">الحزم المخصصة</a></li>
+<li><a href="page9.html">نموذج الحجز</a></li>
+<li><a href="page8.html">اتصل بنا</a></li>
+</ul>
+</nav>
+
+<div style="text-align:center; margin:20px;">
+
+<button onclick="playSound()">🎵 تشغيل صوت هادئ</button>
+
+<button onclick="increaseText()">🔍 تكبير النص</button>
+
+<button onclick="decreaseText()">🔍 تصغير النص</button>
+
+</div>
+
+<audio id="sound">
+<source src="audio/Lovely-Long-Version-chosic.com_.mp3" type="audio/mpeg">
+متصفحك لا يدعم تشغيل الصوت
+</audio>
+
+<script>
+
+function playSound(){
+document.getElementById("sound").play();
+}
+
+let size = 16;
+
+function increaseText(){
+size += 2;
+document.body.style.fontSize = size + "px";
+}
+
+function decreaseText(){
+size -= 2;
+document.body.style.fontSize = size + "px";
+}
+
+</script>
+
+<section>
+
+<h2>عن شركة Loving Homes</h2>
+
+<div class="services">
+
+<div class="card">
+<h3>من نحن</h3>
+<p>
+شركة Loving Homes متخصصة في رعاية الكلاب
+وتوفير إقامة آمنة ومريحة لهم أثناء غياب أصحابهم.
+</p>
+</div>
+
+<div class="card">
+<h3>رؤيتنا</h3>
+<p>
+هدفنا أن يشعر كل كلب وكأنه في منزله
+من خلال توفير بيئة آمنة وممتعة.
+</p>
+</div>
+
+<div class="card">
+<h3>رسالتنا</h3>
+<p>
+تقديم أفضل خدمات الرعاية للكلاب
+مع ضمان الراحة والأمان.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>خدماتنا</h2>
+
+<div class="services">
+
+<div class="card">
+<h3>الإقامة الفندقية</h3>
+<p>غرف مريحة ومجهزة لتوفير أفضل بيئة للكلاب.</p>
+</div>
+
+<div class="card">
+<h3>العناية والنظافة</h3>
+<p>خدمات الحلاقة والتنظيف للحفاظ على صحة الكلاب.</p>
+</div>
+
+<div class="card">
+<h3>الرعاية البيطرية</h3>
+<p>متابعة صحية وخدمات بيطرية متوفرة.</p>
+</div>
+
+<div class="card">
+<h3>الأنشطة والترفيه</h3>
+<p>أنشطة ومساحات لعب للكلاب.</p>
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>منتجاتنا</h2>
+
+<div class="services">
+
+<div class="card">
+<h3>طعام صحي</h3>
+<p>نوفر وجبات صحية ومتوازنة تناسب الكلاب.</p>
+</div>
+
+<div class="card">
+<h3>ألعاب للكلاب</h3>
+<p>ألعاب ترفيهية تساعد الكلاب على النشاط.</p>
+</div>
+
+<div class="card">
+<h3>أدوات العناية</h3>
+<p>منتجات للعناية بنظافة الحيوانات.</p>
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="services">
+
+<div class="card">
+<img src="images/Cani e gatti in Lombardia_ numeri allarmanti sugli abbandoni.jpg" alt="إقامة الكلاب">
+
+<h3>الإقامة الفندقية للكلاب</h3>
+
+<p>
+نوفر مكان إقامة آمن ومريح للكلاب مع عناية مستمرة
+وطاقم مختص يهتم براحتهم طوال فترة الإقامة.
+</p>
+
+<button onclick="toggleText('text1')">اعرف المزيد</button>
+
+<p id="text1" style="display:none;">
+في فندق Loving Homes يحصل كلبك على غرفة نظيفة
+ومجهزة بالكامل مع ألعاب ومساحة للحركة.
+كما نقدم الطعام الصحي والمتابعة اليومية
+لضمان راحة وسعادة كلبك طوال فترة بقائه معنا.
+</p>
+
+</div>
+
+<div class="card">
+<img src="images/تنزيل (6).jpg" alt="العناية بالكلاب">
+
+<h3>الحلاقة والعناية بالكلاب</h3>
+
+<p>
+نقدم خدمات تنظيف وحلاقة احترافية
+للحفاظ على صحة وجمال الكلاب.
+</p>
+
+<button onclick="toggleText('text2')">اعرف المزيد</button>
+
+<p id="text2" style="display:none;">
+تشمل خدمات العناية غسل الكلاب باستخدام
+منتجات آمنة وطبية وقص الشعر وتنظيف الأذن
+وقص الأظافر.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="dog-photo">
+
+<h2>🐶 أضف صورة كلبك</h2>
+<p>يمكنك رفع صورة كلبك أو التقاط صورة بالكاميرا</p>
+
+<input type="file" id="dogImage" accept="image/*" capture="camera">
+
+<br><br>
+
+<img id="preview" width="250" alt="صورة الكلب">
+
+</section>
+
+<footer>
+
+<div class="social">
+
+<a href="https://www.facebook.com"><img src="images/صورة فيسبوك.jpg" alt="Facebook"></a>
+<a href="https://www.instagram.com"><img src="images/انستقرام.jpg" alt="Instagram"></a>
+<a href="https://wa.me/962792894555"><img src="images/Foto de whasApp.jpg" alt="WhatsApp"></a>
+<a href="https://twitter.com"><img src="images/Twitter.jpg" alt="Twitter"></a>
+
+</div>
+
+<p>📞 0792894555 | 📍 عمان</p>
+<p>© 2026 جميع الحقوق محفوظة - Loving Homes</p>
+
+</footer>
+
+</body>
+</html>

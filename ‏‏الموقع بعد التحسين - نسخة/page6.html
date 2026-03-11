@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الحزم والخدمات | Loving Homes</title>
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+
+/* نافذة الحجز */
+.popup{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+justify-content:center;
+align-items:center;
+}
+
+.popup-content{
+background:white;
+padding:25px;
+border-radius:10px;
+width:320px;
+text-align:center;
+}
+
+.popup-content input{
+width:90%;
+padding:8px;
+margin:8px 0;
+border-radius:5px;
+border:1px solid #ccc;
+}
+
+.popup-content button{
+padding:8px 15px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+margin:5px;
+}
+
+.confirm{
+background:#a06a37;
+color:white;
+}
+
+.close{
+background:#ccc;
+}
+
+/* بطاقات الحزم */
+
+.packages{
+display:flex;
+flex-wrap:wrap;
+gap:20px;
+justify-content:center;
+margin-top:20px;
+}
+
+.package-card{
+background:#fff;
+padding:20px;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+text-align:center;
+width:250px;
+}
+
+.package-card ul{
+list-style-type:none;
+padding:0;
+line-height:1.8;
+}
+
+.package-card .price{
+display:block;
+font-weight:bold;
+margin:15px 0;
+font-size:18px;
+}
+
+.package-card button{
+background:#814728;
+color:white;
+border:none;
+padding:10px 20px;
+border-radius:6px;
+cursor:pointer;
+}
+
+.package-card button:hover{
+background:#4e3016;
+}
+
+/* الشعار */
+
+.logo{
+width:120px;
+height:auto;
+display:block;
+margin:10px auto;
+}
+
+/* الفوتر غير ثابت */
+
+footer{
+position:relative;
+text-align:center;
+padding:20px;
+background:#4b250a;
+margin-top:40px;
+}
+
+footer .social img{
+width:35px;
+margin:0 5px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="header">
+
+<img src="images/شعار.jpg" alt="شعار فندق Loving Homes لرعاية الكلاب" class="logo">
+
+<h1>🐶 فندق Loving Homes للكلاب</h1>
+<p>أفضل مكان لرعاية كلبك أثناء غيابك</p>
+
+</header>
+
+<nav class="navbar">
+<ul>
+<li><a href="index.html">الرئيسية</a></li>
+<li><a href="page2.html">الغرف والمرافق</a></li>
+<li><a href="page3.html">الحلاقة والمنتجع</a></li>
+<li><a href="page4.html">الخدمات البيطرية</a></li>
+<li><a href="page5.html">الأنشطة الخارجية</a></li>
+<li><a href="page6.html">الحزم</a></li>
+<li><a href="page7.html">الحزم المخصصة</a></li>
+<li><a href="page9.html">نموذج الحجز</a></li>
+<li><a href="page8.html">اتصل بنا</a></li>
+</ul>
+</nav>
+
+<main class="content">
+
+<div class="packages">
+
+<div class="package-card">
+<h3>الحزمة اليومية</h3>
+<p>رعاية ليوم واحد</p>
+<ul>
+<li>طعام صحي</li>
+<li>مكان مريح للنوم</li>
+<li>وقت لعب</li>
+</ul>
+<span class="price">10 JD</span>
+<button onclick="openBooking('الحزمة اليومية')">احجز الآن</button>
+</div>
+
+<div class="package-card">
+<h3>الحزمة الأسبوعية</h3>
+<p>رعاية لمدة أسبوع</p>
+<ul>
+<li>طعام صحي يومي</li>
+<li>تنزه يومي</li>
+<li>مراقبة صحية</li>
+</ul>
+<span class="price">60 JD</span>
+<button onclick="openBooking('الحزمة الأسبوعية')">احجز الآن</button>
+</div>
+
+<div class="package-card">
+<h3>الحزمة المميزة</h3>
+<p>أفضل تجربة لكلبك</p>
+<ul>
+<li>غرفة خاصة</li>
+<li>تنزه مرتين يومياً</li>
+<li>استحمام وعناية</li>
+</ul>
+<span class="price">120 JD</span>
+<button onclick="openBooking('الحزمة المميزة')">احجز الآن</button>
+</div>
+
+</div>
+
+</main>
+
+
+<!-- نافذة الحجز -->
+
+<div id="bookingPopup" class="popup">
+
+<div class="popup-content">
+
+<h3 id="packageTitle">حجز الحزمة</h3>
+
+<input type="text" placeholder="اسم صاحب الكلب" id="owner">
+<input type="text" placeholder="اسم الكلب" id="dog">
+<input type="text" placeholder="رقم الهاتف" id="phone">
+<input type="date" id="date">
+
+<br>
+
+<button class="confirm" onclick="confirmBooking()">تأكيد الحجز</button>
+<button class="close" onclick="closeBooking()">إغلاق</button>
+
+</div>
+
+</div>
+
+
+<footer>
+
+<div class="social">
+
+<a href="https://www.facebook.com"><img src="images/صورة فيسبوك.jpg" alt="Facebook"></a>
+<a href="https://www.instagram.com"><img src="images/انستقرام.jpg" alt="Instagram"></a>
+<a href="https://wa.me/962792894555"><img src="images/Foto de whasApp.jpg" alt="WhatsApp"></a>
+<a href="https://twitter.com"><img src="images/Twitter.jpg" alt="Twitter"></a>
+
+</div>
+
+<p>📞 0792894555 | 📍 عمان</p>
+<p>© 2026 جميع الحقوق محفوظة - Loving Homes</p>
+
+</footer>
+
+
+<script>
+
+let selectedPackage="";
+
+function openBooking(packageName){
+
+selectedPackage=packageName;
+
+document.getElementById("packageTitle").innerText="حجز "+packageName;
+
+document.getElementById("bookingPopup").style.display="flex";
+
+}
+
+function closeBooking(){
+
+document.getElementById("bookingPopup").style.display="none";
+
+}
+
+function confirmBooking(){
+
+let owner=document.getElementById("owner").value;
+let dog=document.getElementById("dog").value;
+let phone=document.getElementById("phone").value;
+
+if(owner=="" || dog=="" || phone==""){
+
+alert("الرجاء تعبئة جميع البيانات");
+return;
+
+}
+
+alert("تم حجز "+selectedPackage+" بنجاح 🎉");
+
+closeBooking();
+
+}
+
+</script>
+
+</body>
+</html>

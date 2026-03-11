@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الحزم المخصصة | Loving Homes</title>
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+
+.success-message{
+display:none;
+background:#7a512a82;
+color:#6f39069e;
+padding:15px;
+margin-top:20px;
+border-radius:8px;
+font-weight:bold;
+text-align:center;
+}
+
+.custom-package input,
+.custom-package select,
+.custom-package button{
+display:block;
+width:90%;
+margin:10px auto;
+padding:10px;
+border-radius:5px;
+border:1px solid #ccc;
+}
+
+.custom-package button{
+background:#814728;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+.custom-package button:hover{
+background:#4e3016;
+}
+
+/* الفوتر غير ثابت */
+
+footer{
+position:relative;
+width:100%;
+margin-top:40px;
+text-align:center;
+padding:20px;
+background:#402116;
+}
+
+footer .social img{
+width:35px;
+margin:0 5px;
+}
+
+/* الشعار */
+
+.logo{
+width:120px;
+height:auto;
+display:block;
+margin:10px auto;
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+
+<img src="images/شعار.jpg" alt="شعار فندق Loving Homes لرعاية الكلاب" class="logo">
+
+<h1>🐶 فندق Loving Homes للكلاب</h1>
+
+<p>أفضل مكان لرعاية كلبك أثناء غيابك</p>
+
+</header>
+
+
+<nav class="navbar">
+<ul>
+
+<li><a href="index.html">الرئيسية</a></li>
+<li><a href="page2.html">الغرف والمرافق</a></li>
+<li><a href="page3.html">الحلاقة والمنتجع</a></li>
+<li><a href="page4.html">الخدمات البيطرية</a></li>
+<li><a href="page5.html">الأنشطة الخارجية</a></li>
+<li><a href="page6.html">الحزم</a></li>
+<li><a href="page7.html">الحزم المخصصة</a></li>
+<li><a href="page9.html">نموذج الحجز</a></li>
+<li><a href="page8.html">اتصل بنا</a></li>
+
+</ul>
+</nav>
+
+
+<main class="content">
+
+<h2>الحزم المخصصة في فندق Loving Homes</h2>
+
+<p>
+نوفّر خدمة الحزم المخصصة التي تتيح لأصحاب الكلاب اختيار الخدمات المناسبة لكلبهم حسب احتياجاته وطبيعة إقامته في الفندق.
+</p>
+
+<p>
+يمكنك اختيار نوع الإقامة لكلبك وإضافة خدمات أخرى مثل الحلاقة أو الأنشطة الخارجية أو السباحة.
+</p>
+
+<h2>أنشئ الحزمة الخاصة بكلبك</h2>
+
+<form class="custom-package" onsubmit="sendPackage(event)">
+
+<input type="text" placeholder="اسم صاحب الكلب" id="owner" required>
+
+<input type="text" placeholder="اسم الكلب" id="dog" required>
+
+<select id="stayType" required>
+<option value="">اختر نوع الإقامة</option>
+<option value="day">إقامة يوم</option>
+<option value="week">إقامة أسبوع</option>
+<option value="month">إقامة شهر</option>
+</select>
+
+<select id="extraServices">
+<option value="">اختر خدمات إضافية</option>
+<option value="grooming">حلاقة وتنظيف</option>
+<option value="outdoor">أنشطة خارجية</option>
+<option value="swimming">سباحة للكلاب</option>
+<option value="vet">رعاية بيطرية</option>
+</select>
+
+<input type="date" id="startDate" required>
+
+<button type="submit" class="btn">إرسال طلب الحزمة</button>
+
+</form>
+
+
+<div id="successMessage" class="success-message">
+
+تم إرسال طلب الحزمة بنجاح 🐶 سيتم التواصل معك قريباً
+
+</div>
+
+
+<h2>مميزات الحزم المخصصة</h2>
+
+<ul class="package-features">
+
+<li>🐾 اختيار الخدمات المناسبة لكل كلب</li>
+
+<li>🛏 إمكانية تحديد مدة الإقامة</li>
+
+<li>🎾 إضافة الأنشطة والسباحة</li>
+
+<li>🩺 إمكانية إضافة الرعاية البيطرية</li>
+
+<li>⭐ تجربة مريحة ومصممة خصيصاً لكلبك</li>
+
+</ul>
+
+</main>
+
+
+<footer>
+
+<div class="social">
+
+<a href="https://www.facebook.com"><img src="images/صورة فيسبوك.jpg" alt="Facebook"></a>
+
+<a href="https://www.instagram.com"><img src="images/انستقرام.jpg" alt="Instagram"></a>
+
+<a href="https://wa.me/962792894555"><img src="images/Foto de whasApp.jpg" alt="WhatsApp"></a>
+
+<a href="https://twitter.com"><img src="images/Twitter.jpg" alt="Twitter"></a>
+
+</div>
+
+<p>📞 0792894555 | 📍 عمان</p>
+
+<p>© 2026 جميع الحقوق محفوظة - Loving Homes</p>
+
+</footer>
+
+
+<script>
+
+function sendPackage(event){
+
+event.preventDefault();
+
+document.getElementById("successMessage").style.display="block";
+
+}
+
+</script>
+
+</body>
+</html>

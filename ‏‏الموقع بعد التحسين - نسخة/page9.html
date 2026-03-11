@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نموذج الحجز - Loving Homes</title>
+
+<style>
+/* التنسيق العام */
+body{
+    font-family:'Segoe UI', Tahoma, sans-serif;
+    margin:0;
+    padding:0;
+    background-color:#fdfaf5;
+    color:#4e342e;
+}
+/* الشعار */
+
+.logo{
+width:120px;
+height:auto;
+display:block;
+margin:10px auto;
+}
+/* الهيدر */
+header{
+    background-color:#5d4037;
+    color:white;
+    padding:8px 0;
+    text-align:center;
+}
+
+header h1{
+    font-size:18px;
+    margin:0;
+}
+
+header p{
+    font-size:11px;
+    margin:2px 0 0 0;
+    opacity:0.8;
+}
+
+/* القائمة */
+.navbar{
+    background:#5d4037;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.navbar ul{
+    list-style:none;
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin:0;
+    padding:10px 0;
+}
+
+.navbar li{
+    margin:5px;
+}
+
+.navbar a{
+    text-decoration:none;
+    color:#fbe9e7;
+    padding:10px 15px;
+    transition:0.3s;
+}
+
+.navbar a:hover{
+    background:#795548;
+    border-radius:6px;
+    color:white;
+}
+
+/* صندوق النموذج */
+.container{
+    max-width:700px;
+    margin:25px auto;
+    padding:25px;
+    background:white;
+    border-radius:12px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.05);
+}
+
+h2{
+    text-align:center;
+    color:#5d4037;
+}
+
+/* الحقول */
+form{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+input, select{
+    padding:8px;
+    border:1px solid #ddd;
+    border-radius:5px;
+    font-size:13px;
+}
+
+/* الأزرار */
+.buttons{
+    display:flex;
+    gap:10px;
+    justify-content:center;
+    margin-top:10px;
+}
+
+button{
+    background:#8d6e63;
+    color:white;
+    border:none;
+    padding:10px 15px;
+    border-radius:5px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+button:hover{
+    background:#5d4037;
+}
+
+/* السوشال */
+.social{
+    text-align:center;
+    margin-top:20px;
+}
+
+.social img{
+    width:25px;
+    margin:5px;
+}
+
+/* الفوتر */
+footer{
+    background-color:#3e2723;
+    color:#d7ccc8;
+    text-align:center;
+    padding:5px 0;
+    font-size:10px;
+    margin-top:20px;
+}
+</style>
+
+<script>
+function confirmBooking(){
+    alert("تم تأكيد طلبك ✅");
+}
+
+function closeForm(){
+    document.getElementById("bookingForm").reset();
+}
+</script>
+
+</head>
+
+<body>
+
+<header class="header">
+<img src="images/شعار.jpg" alt="شعار فندق Loving Homes لرعاية الكلاب" class="logo">
+<h1>🐶 فندق Loving Homes للكلاب</h1>
+<p>أفضل مكان لرعاية كلبك أثناء غيابك</p>
+</header>
+
+<nav class="navbar">
+<ul>
+<li><a href="index.html">الرئيسية</a></li>
+<li><a href="page2.html">الغرف والمرافق</a></li>
+<li><a href="page3.html">الحلاقة والمنتجع</a></li>
+<li><a href="page4.html">الخدمات البيطرية</a></li>
+<li><a href="page5.html">الأنشطة الخارجية</a></li>
+<li><a href="page6.html">الحزم</a></li>
+<li><a href="page7.html">الحزم المخصصة</a></li>
+<li><a href="page9.html">نموذج الحجز</a></li>
+<li><a href="page8.html">اتصل بنا</a></li>
+</ul>
+</nav>
+
+<div class="container">
+<h2>نموذج الحجز</h2>
+
+<form id="bookingForm">
+<input type="text" name="name" placeholder="الاسم" required>
+<input type="tel" name="phone" placeholder="رقم الهاتف" required>
+
+<select name="roomType" required>
+<option value="">نوع الغرفة</option>
+<option value="standard">غرفة قياسية</option>
+<option value="luxury">غرفة فاخرة</option>
+<option value="vip">غرفة VIP</option>
+</select>
+
+<select name="grooming">
+<option value="">خدمة الحلاقة</option>
+<option value="bath">استحمام وتنظيف شامل</option>
+<option value="haircut">قص وتصفيف الشعر</option>
+<option value="nails">قص الأظافر</option>
+<option value="fur">تنظيف الفرو والعناية بالبشرة</option>
+</select>
+
+<select name="vet">
+<option value="">الخدمات البيطرية</option>
+<option value="checkup">الفحص الطبي الدوري</option>
+<option value="vaccination">التطعيمات الوقائية</option>
+<option value="emergency">الرعاية الصحية الطارئة</option>
+</select>
+
+<select name="activities">
+<option value="">الأنشطة</option>
+<option value="play">اللعب في الحديقة</option>
+<option value="training">تدريب</option>
+<option value="swimming">سباحة</option>
+</select>
+
+<div class="buttons">
+<button type="button" onclick="confirmBooking()">تأكيد الحجز</button>
+<button type="button" onclick="closeForm()">إغلاق</button>
+</div>
+
+</form>
+</div>
+
+<div class="social">
+<a href="https://www.facebook.com"><img src="images/صورة فيسبوك.jpg" alt="Facebook"></a>
+<a href="https://www.instagram.com"><img src="images/انستقرام.jpg" alt="Instagram"></a>
+<a href="https://wa.me/962792894555"><img src="images/Foto de whasApp.jpg" alt="WhatsApp"></a>
+<a href="https://twitter.com"><img src="images/Twitter.jpg" alt="Twitter"></a>
+</div>
+
+<footer>
+<p>📞 0792894555 | 📍 عمان</p>
+<p>© 2026 جميع الحقوق محفوظة - Loving Homes</p>
+</footer>
+
+</body>
+</html>
